@@ -41,5 +41,5 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build and push image
         run: |
-          IMG_REF=$(make build-image-multiarch IMG_REPOSITORY=${{ github.repository_owner }}/kube-egress-forwarder IMG_TAG=${{ github.event.release.tag_name }}) || exit 1
+          IMG_REF=$(make build-image-multiarch IMG_REPOSITORY=$(echo "${{ github.repository_owner }}" | tr A-Z a-z)/kube-egress-forwarder IMG_TAG=${{ github.event.release.tag_name }}) || exit 1
           docker push ${IMG_REF}
